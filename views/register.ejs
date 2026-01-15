@@ -1,0 +1,103 @@
+<%- include('common/header', {title: 'Register'}) %>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center py-4" style="background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);">
+                    <h2 class="mb-0"><i class="bi bi-person-plus me-2"></i>Create Account</h2>
+                    <p class="mb-0 mt-2">Join our hotel management system</p>
+                </div>
+                <div class="card-body p-5">
+                    <form action="/register" method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+                            <div class="form-text">We'll never share your email with anyone else.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" placeholder="Enter your phone number">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea class="form-control" id="address" name="address" rows="2" placeholder="Enter your address"></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" id="password" name="password" placeholder="Create password" required>
+                                <div class="form-text">Minimum 8 characters</div>
+                            </div>
+                            <!-- <div class="col-md-6 mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" required>
+                            </div> -->
+                        </div>
+
+                       
+
+                      
+
+                        
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg" style="background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);">
+                                <i class="bi bi-person-check me-2"></i>Create Account
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="mb-0">Already have an account? 
+                            <a href="/login" class="text-decoration-none fw-bold">Sign In</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Benefits of Registration</h5>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <i class="bi bi-lightning-charge text-primary fs-4"></i>
+                                    <p class="mb-0 small">Quick Booking</p>
+                                </div>
+                                <div class="col-md-3">
+                                    <i class="bi bi-star text-primary fs-4"></i>
+                                    <p class="mb-0 small">Exclusive Deals</p>
+                                </div>
+                                <div class="col-md-3">
+                                    <i class="bi bi-clock-history text-primary fs-4"></i>
+                                    <p class="mb-0 small">Booking History</p>
+                                </div>
+                                <div class="col-md-3">
+                                    <i class="bi bi-person-check text-primary fs-4"></i>
+                                    <p class="mb-0 small">Personalized Service</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('common/footer') %>

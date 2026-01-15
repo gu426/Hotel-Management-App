@@ -1,0 +1,150 @@
+<%- include('../header', { title: 'Room Management - Luxury Palace Hotel', currentPage: 'roommanagement' }) %>
+<%- include('../sidebar', { currentPage: 'roommanagement' }) %>
+
+<!-- Main Content -->
+<main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="page-title">Room Management</h2>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addRoomModal">
+            <i class="bi bi-plus-circle me-2"></i>Add New Room
+        </button>
+    </div>
+
+    <!-- Rooms Table -->
+    <div class="card border-0 shadow">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+
+                <% if (typeof rooms !== 'undefined' && rooms.length > 0) { %>
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Room No</th>
+                                <th>Type</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Capacity</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% rooms.forEach(room => { %>
+                                <tr>
+                                    <td><%= room.roomNumber %></td>
+                                    <td><%= room.roomType %></td>
+                                    <td>₹<%= room.price %></td>
+                                    <td>
+                                        <% if (room.status === 'available') { %>
+                                            <span class="badge bg-success">Available</span>
+                                        <% } else { %>
+                                            <span class="badge bg-danger">Occupied</span>
+                                        <% } %>
+                                    </td>
+                                    <td><%= room.capacity %> Guests</td>
+                                    <td>
+                                        <a href="/dashboard/rooms/edit/<%= room._id %>" class="btn btn-sm btn-outline-primary me-1">
+                                            Edit
+                                        </a>
+                                        <a href="/dashboard/rooms/delete/<%= room._id %>" 
+                                           class="btn btn-sm btn-outline-danger"
+                                           onclick="return confirm('Delete this room?')">
+                                            Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                <% } else { %>
+                    <div class="text-center py-5">
+                        <i class="bi bi-door-closed display-1 text-muted"></i>
+                        <h4 class="mt-3 text-muted">No Rooms Added</h4>
+                        <p class="text-muted">Start by adding rooms to manage availability.</p>
+                    </div>
+                <% } %>
+
+            </div>
+        </div>
+    </div>
+
+</main>
+</div>
+</div>
+
+<!-- ================= ADD ROOM MODAL ================= -->
+<div class="modal fade" id="addRoomModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <form action="/dashboard/rooms/create" method="POST" class="row g-3">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Room</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Room Number</label>
+                            <input type="text" name="roomNumber" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Room Type</label>
+                            <select name="roomType" class="form-select" required>
+                                <option value="">Select</option>
+                                <option>Single</option>
+                                <option>Double</option>
+                                <option>Deluxe</option>
+                                <option>Suite</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Price (₹)</label>
+                            <input type="number" name="price" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Capacity</label>
+                            <input type="number" name="capacity" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Status</label>
+                            <select name="status" class="form-select">
+                                <option value="available">Available</option>
+                                <option value="occupied">Occupied</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" rows="3" class="form-control"></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary">
+                        <i class="bi bi-check-circle me-1"></i>Save Room
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

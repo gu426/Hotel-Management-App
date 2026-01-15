@@ -1,0 +1,35 @@
+<%- include('common/header', { title: 'Hotel Details' }) %>
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-body">
+            <h2 class="mb-3">Hotel Details</h2>
+
+            <p class="text-muted">
+                You are viewing details for hotel ID:
+                <strong><%= hotelId %></strong>
+            </p>
+
+            <p>
+                This page will later show:
+            </p>
+            <ul>
+                <li>Hotel description</li>
+                <li>Room types</li>
+                <li>Facilities</li>
+                <li>Gallery</li>
+            </ul>
+
+            <div class="mt-4">
+                <a href="/rooms?hotel=<%= hotelId %>" class="btn btn-primary">
+                    Book Rooms
+                </a>
+                <a href="/hotels" class="btn btn-secondary ms-2">
+                    Back to Hotels
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('common/footer') %>
