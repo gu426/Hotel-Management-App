@@ -9,15 +9,21 @@
         </button>
     </div>
 
-    <!-- Messages -->
-    <% if (success === 'created') { %>
+    <!-- ✅ SAFE Messages (NO CRASH EVER) -->
+    <% if (typeof success !== 'undefined' && success === 'created') { %>
         <div class="alert alert-success">Offer created successfully!</div>
     <% } %>
-    <% if (success === 'updated') { %>
+
+    <% if (typeof success !== 'undefined' && success === 'updated') { %>
         <div class="alert alert-success">Offer updated successfully!</div>
     <% } %>
-    <% if (success === 'deleted') { %>
+
+    <% if (typeof success !== 'undefined' && success === 'deleted') { %>
         <div class="alert alert-success">Offer deleted successfully!</div>
+    <% } %>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger">Something went wrong!</div>
     <% } %>
 
     <!-- Offers Table -->
@@ -45,44 +51,52 @@
                                         <% if (offer.image) { %>
                                             <img src="<%= offer.image %>" width="60" height="60" class="rounded" style="object-fit: cover;">
                                         <% } else { %>
-                                            <div class="bg-light rounded d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                            <div class="bg-light rounded d-flex align-items-center justify-content-center" style="width:60px;height:60px;">
                                                 <i class="bi bi-image text-muted"></i>
                                             </div>
                                         <% } %>
                                     </td>
+
                                     <td>
                                         <strong><%= offer.offerName %></strong>
                                         <% if (offer.description) { %>
-                                            <br><small class="text-muted"><%= offer.description %></small>
+                                            <br>
+                                            <small class="text-muted"><%= offer.description %></small>
                                         <% } %>
                                     </td>
+
                                     <td><%= offer.offerType %></td>
+
                                     <td>
                                         <span class="badge bg-success">
                                             <%= offer.discountValue %>
                                             <%= offer.offerType === 'percentage' ? '% OFF' : 'OFF' %>
                                         </span>
                                     </td>
+
                                     <td>
                                         <span class="badge bg-<%= offer.status === 'active' ? 'success' : 'secondary' %>">
                                             <%= offer.status %>
                                         </span>
                                     </td>
-                                    <td><%= offer.startDate.toLocaleDateString() %></td>
-                                    <td><%= offer.endDate.toLocaleDateString() %></td>
+
+                                    <td><%= new Date(offer.startDate).toLocaleDateString() %></td>
+                                    <td><%= new Date(offer.endDate).toLocaleDateString() %></td>
+
                                     <td>
                                         <div class="btn-group btn-group-sm">
                                             <a href="/dashboard/offers/edit/<%= offer._id %>" class="btn btn-outline-primary">
                                                 <i class="bi bi-pencil"></i>
                                             </a>
-                                            <a href="/dashboard/offers/delete/<%= offer._id %>" class="btn btn-outline-danger" 
+                                            <a href="/dashboard/offers/delete/<%= offer._id %>"
+                                               class="btn btn-outline-danger"
                                                onclick="return confirm('Delete this offer?')">
                                                 <i class="bi bi-trash"></i>
                                             </a>
                                         </div>
                                     </td>
                                 </tr>
-                            <% }); %>
+                            <% }) %>
                         <% } else { %>
                             <tr>
                                 <td colspan="8" class="text-center py-4 text-muted">
@@ -98,13 +112,14 @@
 </main>
 
 <!-- Create Offer Modal -->
-<div class="modal fade" id="addOfferModal">
+<div class="modal fade" id="addOfferModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header bg-primary text-white">
                 <h5 class="modal-title">Create New Offer</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
+
             <div class="modal-body">
                 <form id="offerForm" action="/dashboard/offers/create" method="POST" enctype="multipart/form-data">
                     <div class="row">
@@ -156,6 +171,7 @@
                     </div>
                 </form>
             </div>
+
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                 <button type="submit" form="offerForm" class="btn btn-primary">Create Offer</button>

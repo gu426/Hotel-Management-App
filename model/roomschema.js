@@ -1,6 +1,11 @@
 const mongoose = require('mongoose');
 
 const roomSchema = new mongoose.Schema({
+    image: {
+    type: String,
+    default: null
+},
+
     roomNumber: {
         type: String,
         required: true,
@@ -10,18 +15,21 @@ const roomSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    pricePerNight: {
+    pricePerNight: {              // ✅ FIXED
+        type: Number,
+        required: true
+    },
+    capacity: {                   // ✅ ADD THIS
         type: Number,
         required: true
     },
     status: {
         type: String,
-        enum: ['available', 'occupied', 'maintenance'],
+        enum: ['available', 'occupied'],
         default: 'available'
     },
-    description: {
-        type: String
-    }
+
+    description: String
 }, { timestamps: true });
 
 module.exports = mongoose.model('Room', roomSchema);

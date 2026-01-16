@@ -1,0 +1,95 @@
+<%- include('common/header', { title: 'Confirm Luxury Stay' }) %>
+
+<style>
+    .booking-box {
+        border-radius: 20px;
+        border: none;
+    }
+
+    .offer-banner {
+        background: #DAF1DE;
+        color: #235347;
+        border-radius: 10px;
+        padding: 15px;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card booking-box shadow-lg p-4">
+                <div class="offer-banner text-center mb-4">
+                    <h4 class="fw-bold mb-1"><%= offer.offerName %> Applied</h4>
+                    <span class="badge bg-success">
+                        <%= offer.offerType === 'percentage' ? offer.discountValue + '% OFF' : '₹' + offer.discountValue + ' OFF' %>
+                    </span>
+                </div>
+
+                <form action="/book-with-offer" method="POST" class="card p-4 shadow">
+
+    <!-- OFFER DATA -->
+    <input type="hidden" name="offerCode" value="<%= offer.offerCode %>">
+    <input type="hidden" name="offerType" value="<%= offer.offerType %>">
+    <input type="hidden" name="discountValue" value="<%= offer.discountValue %>">
+
+    <!-- 🔥 PRICE (THIS WAS THE BUG) -->
+    <input type="hidden" name="pricePerNight" id="pricePerNight">
+
+    <!-- ROOM SELECT -->
+    <div class="mb-3">
+        <label class="form-label">Select Room</label>
+        <select class="form-select" id="roomSelect" name="roomType" required>
+            <% rooms.forEach(room => { %>
+                <option 
+                    value="<%= room.roomType %>" 
+                    data-price="<%= room.pricePerNight %>">
+                    Room <%= room.roomNumber %> – <%= room.roomType %>
+                    (₹<%= room.pricePerNight %>/night)
+                </option>
+            <% }) %>
+        </select>
+    </div>
+
+    <!-- DATES -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label>Check-in</label>
+            <input type="date" name="checkIn" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+            <label>Check-out</label>
+            <input type="date" name="checkOut" class="form-control" required>
+        </div>
+    </div>
+
+    <!-- GUEST -->
+    <div class="mb-3">
+        <label>Guest Name</label>
+        <input type="text" name="guestName" class="form-control" required>
+    </div>
+
+    <button class="btn btn-success w-100">
+        Confirm Booking
+    </button>
+</form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const roomSelect = document.getElementById('roomSelect');
+    const priceInput = document.getElementById('pricePerNight');
+    const displayPrice = document.getElementById('displayPrice');
+
+    roomSelect.addEventListener('change', function () {
+        const selectedOption = this.options[this.selectedIndex];
+        const price = selectedOption.dataset.price;
+
+        priceInput.value = price;
+        displayPrice.innerText = '₹' + price;
+    });
+</script>
+
+<%- include('common/footer') %>

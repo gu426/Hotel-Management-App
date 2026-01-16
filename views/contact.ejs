@@ -1,68 +1,156 @@
-<%- include('common/header', {title: 'Contact'}) %>
+<%- include('common/header', {title: 'Contact Us'}) %>
 
+<style>
+    .contact-header {
+        /* Replace with your actual luxury hotel image path */
+        background: linear-gradient(rgba(22, 56, 50, 0.9), rgba(22, 56, 50, 0.9)), url('https://lh5.googleusercontent.com/p/AF1QipN3-ZJ9o4nIe7N0R8_v3X4-X_v_m_o');
+        background-size: cover;
+        background-position: center;
+        padding: 80px 0;
+        color: white;
+        border-radius: 0 0 50px 50px;
+    }
+    .contact-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+    .info-icon-box {
+        width: 50px;
+        height: 50px;
+        background: #DAF1DE;
+        color: #235347;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        margin-right: 15px;
+    }
+    .form-control {
+        padding: 12px 15px;
+        border-radius: 10px;
+        border: 1px solid #e0e0e0;
+        background-color: #fdfdfd;
+    }
+    .form-control:focus {
+        border-color: #8EB69B;
+        box-shadow: 0 0 0 0.25rem rgba(35, 83, 71, 0.15);
+    }
+    .btn-submit {
+        background: #235347;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 10px;
+        font-weight: bold;
+        transition: all 0.3s;
+        border: none;
+    }
+    .btn-submit:hover {
+        background: #163832;
+        transform: translateY(-2px);
+        color: white;
+    }
+    .map-container {
+        border-radius: 20px;
+        overflow: hidden;
+        height: 350px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    iframe {
+        border: 0;
+        width: 100%;
+        height: 100%;
+    }
+</style>
 
-<div class="container mt-4">
-    <h1 class="text-center mb-4">Contact Us</h1>
+<div class="contact-header text-center mb-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Get In Touch</h1>
+        <p class="lead opacity-75">Connect with our concierge at The Leela Bhartiya City Bengaluru.</p>
+    </div>
+</div>
 
-    <div class="row">
-        <div class="col-lg-8">
-            <div class="card shadow-sm mb-4">
-                <div class="card-body">
-                    <h5 class="card-title">Send us a Message</h5>
-                    <form action="/contact" method="POST">
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label for="name" class="form-label">Your Name</label>
-                                <input type="text" name="name" class="form-control" id="name" required>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="email" class="form-label">Email Address</label>
-                                <input type="email" name="email" class="form-control" id="email" required>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="subject" class="form-label">Subject</label>
-                            <input type="text" name="subject" class="form-control" id="subject" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="message" class="form-label">Message</label>
-                            <textarea class="form-control" name="message" id="message" rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Send Message</button>
-                    </form>
+<div class="container mb-5">
+    <div class="row g-5">
+        
+        <div class="col-lg-5">
+            <h2 class="fw-bold mb-4" style="color: #163832;">Concierge Desk</h2>
+            
+            <div class="d-flex align-items-start mb-4">
+                <div class="info-icon-box shadow-sm">
+                    <i class="bi bi-geo-alt-fill"></i>
                 </div>
+                <div>
+                    <h6 class="fw-bold mb-1">Our Address</h6>
+                    <p class="text-muted">
+                        6/2, Thanisandra Main Rd, Devin Paradise Enclave,<br>
+                        Kannuru, Bengaluru, Karnataka 560064
+                    </p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-4">
+                <div class="info-icon-box shadow-sm">
+                    <i class="bi bi-telephone-outbound-fill"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-1">Direct Line</h6>
+                    <p class="text-muted">+91 80 4545 1234</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-start mb-4">
+                <div class="info-icon-box shadow-sm">
+                    <i class="bi bi-clock-fill"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-1">Availability</h6>
+                    <p class="text-muted">Open 24 Hours / 7 Days a week</p>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.2828330177534!2d77.63214827592477!3d13.081177612457805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae19ddc5c6076f%3A0x9c2f5e01fcf17215!2sThe%20Leela%20Bhartiya%20City%20Bengaluru!5e0!3m2!1sen!2sin!4v1705400000000!5m2!1sen!2sin" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
             </div>
         </div>
 
-        <div class="col-lg-4">
-            <div class="card shadow-sm">
-                <div class="card-header bg-primary text-white">
-                    <h5 class="card-title mb-0">Contact Information</h5>
-                </div>
-                <div class="card-body">
-                    <div class="mb-3">
-                        <i class="bi bi-geo-alt text-primary me-2"></i>
-                        <strong>Address:</strong><br>
-                        123 Hotel Street, City, State 12345
+        <div class="col-lg-7">
+            <div class="card contact-card shadow-lg p-4 p-md-5">
+                <h3 class="fw-bold mb-4" style="color: #163832;">Send us a Message</h3>
+                <form action="/contact" method="POST">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">FULL NAME</label>
+                            <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">EMAIL ADDRESS</label>
+                            <input type="email" name="email" class="form-control" placeholder="email@example.com" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted">SUBJECT</label>
+                            <input type="text" name="subject" class="form-control" placeholder="Booking or Event Inquiry" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted">MESSAGE</label>
+                            <textarea class="form-control" name="message" rows="6" placeholder="How can we assist you today?" required></textarea>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-submit w-100 shadow-sm">
+                                Submit Inquiry <i class="bi bi-send-fill ms-2"></i>
+                            </button>
+                        </div>
                     </div>
-                    <div class="mb-3">
-                        <i class="bi bi-telephone text-primary me-2"></i>
-                        <strong>Phone:</strong><br>
-                        +1 (234) 567-8900
-                    </div>
-                    <div class="mb-3">
-                        <i class="bi bi-envelope text-primary me-2"></i>
-                        <strong>Email:</strong><br>
-                        info@hotelmanagement.com
-                    </div>
-                    <div class="mb-3">
-                        <i class="bi bi-clock text-primary me-2"></i>
-                        <strong>Business Hours:</strong><br>
-                        Mon-Sun: 24/7
-                    </div>
-                </div>
+                </form>
             </div>
         </div>
+
     </div>
 </div>
 

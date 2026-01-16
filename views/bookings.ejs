@@ -12,13 +12,32 @@
                         <div class="card-body">
                             <h5 class="card-title"><%= b.roomType %></h5>
 
-                            <p class="mb-1"><strong>Guest:</strong> <%= b.guestName %></p>
-                            <p class="mb-1"><strong>Check-in:</strong> <%= b.checkIn.toDateString() %></p>
-                            <p class="mb-1"><strong>Check-out:</strong> <%= b.checkOut.toDateString() %></p>
+                            <p class="mb-1">
+                                <strong>Guest:</strong> <%= b.guestName %>
+                            </p>
 
-                            <div class="mt-3">
-                                <span class="badge bg-success">₹<%= b.price %> / night</span>
-                            </div>
+                            <p class="mb-1">
+                                <strong>Check-in:</strong> <%= b.checkIn.toDateString() %>
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Check-out:</strong> <%= b.checkOut.toDateString() %>
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Price:</strong> ₹<%= b.price %>
+                                <% if (b.offerCode) { %>
+                                    <span class="badge bg-success ms-2">
+                                        Offer: <%= b.offerCode %>
+                                    </span>
+                                <% } %>
+                            </p>
+
+                            <% if (b.originalPrice) { %>
+                                <small class="text-muted">
+                                    Original Price: ₹<%= b.originalPrice %>
+                                </small>
+                            <% } %>
                         </div>
                     </div>
                 </div>

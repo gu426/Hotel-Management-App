@@ -1,289 +1,236 @@
 <%- include('./common/header', {title: 'Home'}) %>
 
-<!-- ================= HERO SECTION ================= -->
-<div class="hero-section mb-5"
-     style="
-        background:
-        linear-gradient(
-            rgba(35, 83, 71, 0.75),
-            rgba(22, 56, 50, 0.85)
-        ),
-        url('/images/hotel3.jpg');
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        border-radius: 20px;
-        padding: 80px 40px;
-     ">
+<style>
+    /* Custom styles for the enhanced look */
+    .hero-slider .carousel-item {
+        height: 60vh;
+        min-height: 500px;
+        background-color: #163832;
+    }
+    .hero-slider img {
+        filter: brightness(0.6);
+        object-fit: cover;
+        height: 100%;
+        width: 100%;
+    }
+    .carousel-caption {
+        bottom: 25%;
+        z-index: 10;
+    }
+    .search-bar-container {
+        margin-top: -50px;
+        position: relative;
+        z-index: 20;
+    }
+    .card-hover:hover {
+        transform: translateY(-10px);
+        transition: transform 0.3s ease;
+    }
+    .offer-card {
+        transition: all 0.3s ease;
+    }
+    .offer-card:hover {
+        box-shadow: 0 1rem 3rem rgba(0,0,0,.175)!important;
+    }
+</style>
 
-    <div class="row align-items-center text-white">
-        
-        <!-- LEFT CONTENT -->
-        <div class="col-lg-7">
-            <h1 class="display-4 fw-bold mb-3">
-                Luxury Hotel Collection
-            </h1>
-
-            <p class="lead mb-4">
-                Discover our premium hotels worldwide with exceptional amenities and service
-            </p>
-
-            <a href="#hotels"
-               class="btn btn-light btn-lg px-4 shadow fw-bold"
-               style="color:#235347;">
-                Explore Hotels
-            </a>
+<div id="heroCarousel" class="carousel slide carousel-fade mb-5" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner hero-slider rounded-bottom-5 shadow">
+        <div class="carousel-item active">
+            <img src="/images/hotel3.jpg" alt="Luxury Suite">
+            <div class="carousel-caption text-start px-4">
+                <h1 class="display-3 fw-bold">Luxury Hotel Collection</h1>
+                <p class="lead fs-3">Experience Elegance in Every Stay.</p>
+                <a href="#hotels" class="btn btn-light btn-lg px-5 py-3 fw-bold rounded-pill" style="color:#235347;">Explore Now</a>
+            </div>
         </div>
-
-        <!-- RIGHT ICON / OPTIONAL IMAGE -->
-        <div class="col-lg-5 text-center d-none d-lg-block">
-            <i class="bi bi-building display-1 text-light opacity-75"></i>
+        <div class="carousel-item">
+            <img src="/images/hotel19.jpg" alt="Ocean View">
+            <div class="carousel-caption">
+                <h1 class="display-3 fw-bold">Breathtaking Views</h1>
+                <p class="lead fs-3">Handpicked destinations across the globe.</p>
+                <a href="/bookings" class="btn btn-light btn-lg px-5 py-3 fw-bold rounded-pill" style="color:#235347;">Book Your Stay</a>
+            </div>
         </div>
+        <div class="carousel-item">
+            <img src="/images/hotel18.jpg" alt="Poolside">
+            <div class="carousel-caption text-end px-4">
+                <h1 class="display-3 fw-bold">World-Class Service</h1>
+                <p class="lead fs-3">Your comfort is our top priority 24/7.</p>
+                <a href="/contact" class="btn btn-light btn-lg px-5 py-3 fw-bold rounded-pill" style="color:#235347;">Contact Us</a>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
 
+<div class="container search-bar-container">
+    <div class="card shadow-lg border-0 p-4 rounded-4">
+        <form class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-bold text-muted small uppercase">Destination</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-geo-alt"></i></span>
+                    <input type="text" class="form-control border-start-0" placeholder="Where are you going?">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold text-muted small uppercase">Check In</label>
+                <input type="date" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold text-muted small uppercase">Check Out</label>
+                <input type="date" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-lg w-100 text-white fw-bold" style="background:#235347; border-radius: 10px;">Search</button>
+            </div>
+        </form>
     </div>
 </div>
 
+<div class="container py-5 mt-4">
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="p-4 rounded-4 h-100 card-hover shadow-sm" style="background: #f8fdf9;">
+                <div class="icon-box mb-3 mx-auto shadow-sm d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; background: #235347; border-radius: 50%;">
+                    <i class="bi bi-shield-check text-white fs-2"></i>
+                </div>
+                <h4 class="fw-bold" style="color:#163832;">Secure Booking</h4>
+                <p class="text-muted small">Your data and payments are protected with industry-leading encryption.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 rounded-4 h-100 card-hover shadow-sm" style="background: #f8fdf9;">
+                <div class="icon-box mb-3 mx-auto shadow-sm d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; background: #8EB69B; border-radius: 50%;">
+                    <i class="bi bi-gem text-white fs-2"></i>
+                </div>
+                <h4 class="fw-bold" style="color:#163832;">Premium Quality</h4>
+                <p class="text-muted small">We only list hotels that pass our strict 50-point quality inspection.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-4 rounded-4 h-100 card-hover shadow-sm" style="background: #f8fdf9;">
+                <div class="icon-box mb-3 mx-auto shadow-sm d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; background: #DAF1DE; border-radius: 50%;">
+                    <i class="bi bi-headset text-dark fs-2"></i>
+                </div>
+                <h4 class="fw-bold" style="color:#163832;">Concierge Support</h4>
+                <p class="text-muted small">Our team is available 24/7 to assist with your travel arrangements.</p>
+            </div>
+        </div>
+    </div>
+</div>
 
+<div id="hotels" class="container mb-5 py-4">
+    <div class="d-flex justify-content-between align-items-end mb-5">
+        <div>
+            <span class="text-uppercase fw-bold text-success" style="letter-spacing: 2px;">Our Portfolio</span>
+            <h2 class="display-6 fw-bold" style="color:#163832;">Premium Hotel Collection</h2>
+        </div>
+        <a href="/hotel" class="btn btn-outline-dark rounded-pill px-4 mb-2">View All</a>
+    </div>
 
-
-<!-- ================= CALL TO ACTION ================= -->
-<div class="p-5">
     <div class="row">
-
-        <!-- CARD 1 -->
-        <div class="col-md-4 mb-4">
-            <div class="card text-center border-0 shadow h-100"
-                 style="
-                    background:
-                    linear-gradient(rgba(35,83,71,0.75), rgba(22,56,50,0.75)),
-                    url('/images/hotel13.jfif') center/cover no-repeat;
-                 ">
-                <div class="card-body p-4 text-white">
-                    <i class="bi bi-search-heart display-6 mb-3"></i>
-                    <h5 class="card-title">Find Your Perfect Stay</h5>
-                    <p class="opacity-75">
-                        Browse through our curated collection of luxury hotels
-                    </p>
-                    <a href="#hotels" class="btn btn-light mt-2 fw-bold"
-                       style="color:#235347;">
-                        Explore Hotels
-                    </a>
+        <% for(let i=1; i<=6; i++){ %>
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100 card-hover overflow-hidden rounded-4">
+                <div class="position-relative">
+                    <img src="/images/hotel<%= i %>.jpg" class="card-img-top" style="height:250px; object-fit:cover;" alt="Hotel Image">
+                    <span class="position-absolute top-0 end-0 m-3 badge bg-white text-dark shadow-sm">
+                        <i class="bi bi-star-fill text-warning"></i> 4.9
+                    </span>
                 </div>
-            </div>
-        </div>
-
-        <!-- CARD 2 -->
-        <div class="col-md-4 mb-4">
-            <div class="card text-center border-0 shadow h-100"
-                 style="
-                    background:
-                    linear-gradient(rgba(35,83,71,0.75), rgba(22,56,50,0.75)),
-                    url('/images/hotel14.png') center/cover no-repeat;
-                 ">
-                <div class="card-body p-4 text-white">
-                    <i class="bi bi-calendar-check display-6 mb-3"></i>
-                    <h5 class="card-title">Easy Booking</h5>
-                    <p class="opacity-75">
-                        Simple and secure booking process
+                <div class="card-body p-4">
+                    <h5 class="card-title fw-bold">The Grand Heritage <%= i %></h5>
+                    <p class="text-muted small mb-3">
+                        <i class="bi bi-geo-alt-fill me-1 text-success"></i> Paris, France
                     </p>
-                    <a href="/login" class="btn btn-light mt-2 fw-bold"
-                       style="color:#235347;">
-                        Book Now
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- CARD 3 -->
-        <div class="col-md-4 mb-4">
-            <div class="card text-center border-0 shadow h-100"
-                 style="
-                    background:
-                    linear-gradient(rgba(35,83,71,0.75), rgba(22,56,50,0.75)),
-                    url('/images/hotel15.webp') center/cover no-repeat;
-                 ">
-                <div class="card-body p-4 text-white">
-                    <i class="bi bi-telephone display-6 mb-3"></i>
-                    <h5 class="card-title">24/7 Support</h5>
-                    <p class="opacity-75">
-                        Dedicated customer service available round the clock
-                    </p>
-                    <a href="/contact" class="btn btn-light mt-2 fw-bold"
-                       style="color:#235347;">
-                        Contact Us
-                    </a>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</div>
-
-
-
-<!-- ================= HOTELS SECTION ================= -->
-<div id="hotels" class="row mb-5">
-    <div class="col-12">
-        <h2 class="text-center mb-5" style="color:#235347;">
-            Our Premium Hotel Collection
-        </h2>
-
-        <div class="row">
-            <% for(let i=1;i<=10;i++){ %>
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="card shadow-sm h-100" style="border-top:4px solid #8EB69B;">
-                    <img src="/images/hotel<%= i %>.jpg"
-                         class="card-img-top"
-                         style="height:200px;object-fit:cover;">
-
-                    <div class="card-body">
-                        <h5 class="card-title">Luxury Hotel <%= i %></h5>
-                        <p class="text-muted small">
-                            <i class="bi bi-geo-alt me-1"></i>Premium Location
-                        </p>
-                        <p class="small">
-                            Experience comfort, elegance, and world-class service.
-                        </p>
-
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="h5 mb-0" style="color:#235347;">
-                                $<%= 150 + i*20 %>
-                            </span>
-                            <a href="/hotel/<%= i %>"
-                               class="btn btn-sm"
-                               style="background:#235347;color:#fff;">
-                               View Details
-                            </a>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-muted small">Starting from</span>
+                            <h4 class="mb-0 fw-bold" style="color:#235347;">$<%= 150 + i*25 %></h4>
                         </div>
+                        <a href="/hotel/<%= i %>" class="btn rounded-pill px-4 py-2" style="background:#163832; color:#fff;">Details</a>
                     </div>
                 </div>
             </div>
-            <% } %>
         </div>
-
-        <div class="text-center mt-4">
-            <a href="/hotel"
-               class="btn btn-lg"
-               style="background:#163832;color:#fff;">
-               View All Hotels
-            </a>
-        </div>
+        <% } %>
     </div>
 </div>
+
+ 
+
+
+
 
 <!-- ================= OFFERS SECTION ================= -->
-<div id="offers" class="mb-5">
-
-    <div class="p-5 rounded-4 shadow"
-         style="background:#DAF1DE;">
-
-        <!-- SECTION TITLE -->
-        <h2 class="text-center mb-5 fw-bold" style="color:#235347;">
-            Special Offers & Deals
-        </h2>
-
-        <div class="row g-4">
-
-            <% if (offers && offers.length > 0) { %>
-
-                <% offers.forEach(offer => { %>
-                <div class="col-lg-3 col-md-6">
-
-                    <div class="card border-0 shadow-sm h-100 overflow-hidden"
-                         style="border-radius:18px;">
-
-                        <!-- CARD HEADER -->
-                        <div class="text-center py-3"
-                             style="background:linear-gradient(135deg,#235347,#163832);">
-                            <h5 class="mb-0 text-white fw-bold">
-                                <%= offer.offerName %>
-                            </h5>
-                        </div>
-
-                        <!-- CARD BODY -->
-                        <div class="card-body text-center p-4">
-
-                            <i class="bi bi-alarm display-4 mb-3"
-                               style="color:#8EB69B;"></i>
-
-                            <h4 class="fw-bold mb-2" style="color:#235347;">
-                                <% if (offer.offerType === 'percentage') { %>
-                                    <%= offer.discountValue %>% OFF
-                                <% } else { %>
-                                    ₹<%= offer.discountValue %> OFF
-                                <% } %>
-                            </h4>
-
-                            <p class="text-muted small mb-3">
-                                <%= offer.description || 'Limited time exclusive deal' %>
-                            </p>
-
-                            <small class="d-block text-muted mb-3">
-                                Code: <strong><%= offer.offerCode %></strong>
-                            </small>
-
-                            <a href="/bookings?offer=<%= offer.offerCode %>"
-                               class="btn px-4"
-                               style="background:#163832;color:#fff;border-radius:30px;">
-                                Grab This Offer
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
-                <% }) %>
-
-            <% } else { %>
-
-                <div class="col-12 text-center">
-                    <p class="text-muted fs-5">
-                        No offers available at the moment.
-                    </p>
-                </div>
-
-            <% } %>
-
-        </div>
+<div class="container mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color:#235347;">Special Offers & Deals</h2>
+        <span class="badge bg-light text-success border">Live Offers</span>
     </div>
-</div>
 
-
-<!-- ================= QUICK ACTION ================= -->
-<div class="row mt-5">
-    <div class="col-12">
-        <div class="card border-0 shadow">
-            <div class="card-header text-center text-white"
-                 style="background:#163832;">
-                <h4 class="mb-0">Ready to Get Started?</h4>
-            </div>
-
-            <div class="card-body">
-                <div class="row text-center">
-                    <div class="col-md-4 mb-3">
-                        <a href="/login"
-                           class="btn btn-lg w-100"
-                           style="background:#235347;color:#fff;">
-                           Admin Login
-                        </a>
+    <div class="row g-4">
+        <% if (offers && offers.length > 0) { %>
+            <% offers.forEach(offer => { %>
+            <div class="col-lg-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100 overflow-hidden" style="border-radius:20px;">
+                    
+                    <div style="height: 160px; overflow: hidden;">
+                        <% if (offer.image) { %>
+                            <img src="<%= offer.image %>" class="w-100 h-100" style="object-fit: cover;">
+                        <% } else { %>
+                            <div class="bg-secondary w-100 h-100 d-flex align-items-center justify-content-center">
+                                <i class="bi bi-image text-white fs-1"></i>
+                            </div>
+                        <% } %>
                     </div>
-                    <div class="col-md-4 mb-3">
-                        <a href="/contact"
-                           class="btn btn-lg w-100"
-                           style="background:#8EB69B;color:#163832;">
-                           Contact Us
-                        </a>
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <a href="/bookings"
-                           class="btn btn-lg w-100"
-                           style="background:#DAF1DE;color:#235347;">
-                           View Bookings
+
+                    <div class="card-body text-center p-4">
+                        <h5 class="fw-bold"><%= offer.offerName %></h5>
+
+                        <h4 class="fw-bold my-3 text-success">
+                            <% if (offer.offerType === 'percentage') { %>
+                                <%= offer.discountValue %>% OFF
+                            <% } else { %>
+                                ₹<%= offer.discountValue %> OFF
+                            <% } %>
+                        </h4>
+
+                        <p class="text-muted small"><%= offer.description %></p>
+
+                        <div class="bg-light py-2 mb-3 rounded-pill">
+                            <small class="fw-bold">Code: <%= offer.offerCode %></small>
+                        </div>
+
+                        <a href="/book-with-offer/<%= offer.offerCode %>"
+                           class="btn btn-dark w-100 rounded-pill">
+                            Book with Offer
                         </a>
                     </div>
                 </div>
             </div>
-        </div>
+            <% }) %>
+        <% } else { %>
+            <div class="col-12 text-center py-5">
+                <p class="text-muted">No offers available</p>
+            </div>
+        <% } %>
     </div>
 </div>
+
+
+
 
 <%- include('./common/footer') %>

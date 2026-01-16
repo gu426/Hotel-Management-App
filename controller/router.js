@@ -9,74 +9,7 @@ const Offer = require('../model/offerschema');
 const Room = require('../model/roomschema');
 const Booking = require('../model/bookingschema');
 
-
-
-/* ================= PUBLIC PAGES ================= */
-
-// Home Page
-router.get('/hotel', (req, res) => {
-    res.render('hotel', { title: 'Hotel' });
-});
-
-// Hotel Details Page
-router.get('/hotel/:id', (req, res) => {
-    res.render('hotel-details', {
-        title: 'Hotel Details',
-        hotelId: req.params.id
-    });
-});
-
-// Rooms Page
-router.get('/rooms', async (req, res) => {
-    const rooms = await Room.find();
-    res.render('rooms', {
-        title: 'Rooms',
-        rooms
-    });
-});
-
-// Book Room Page
-router.post('/book-room', async (req, res) => {
-    try {
-        await Booking.create({
-            roomType: req.body.roomType,
-            price: req.body.price,
-            checkIn: req.body.checkIn,
-            checkOut: req.body.checkOut,
-            guestName: req.body.guestName
-        });
-
-        res.redirect('/bookings');
-    } catch (err) {
-        console.log(err);
-        res.redirect('/rooms');
-    }
-});
-
-
-
-// booking Page
-router.get('/bookings', async (req, res) => {
-    try {
-        const bookings = await Booking.find().sort({ createdAt: -1 });
-
-        res.render('bookings', {
-            title: 'Bookings',
-            bookings
-        });
-    } catch {
-        res.render('bookings', {
-            title: 'Bookings',
-            bookings: []
-        });
-    }
-});
-
-// Contact Page
-router.get('/contact', (req, res) => {
-    res.render('contact', { title: 'Contact' });
-});
-
+console.log("✅ MAIN ROUTER LOADED");
 
 /* ================= AUTH MIDDLEWARE ================= */
 function isLoggedIn(req, res, next) {
@@ -114,149 +47,189 @@ const upload = multer({
 /* ================= HOME ================= */
 router.get('/', async (req, res) => {
     try {
+        const todayStart = new Date();
+        todayStart.setHours(0,0,0,0);
+
+        const todayEnd = new Date();
+        todayEnd.setHours(23,59,59,999);
+
         const offers = await Offer.find({
             status: 'active',
-            startDate: { $lte: new Date() },
-            endDate: { $gte: new Date() }
-        }).limit(4).sort({ createdAt: -1 });
+            startDate: { $lte: todayEnd },
+            endDate: { $gte: todayStart }
+        }).sort({ createdAt: -1 }).limit(4);
 
         res.render('index', { title: 'Home', offers });
-    } catch {
+    } catch (err) {
+        console.error("HOME ERROR:", err);
         res.render('index', { title: 'Home', offers: [] });
     }
 });
 
-/* ================= LOGIN ================= */
-router.get('/login', (req, res) => {
-    res.render('login', { title: 'Login' });
+/* ================= PUBLIC ================= */
+router.get('/hotel', (req, res) => res.render('hotel'));
+router.get('/hotel/:id', (req, res) => res.render('hotel-details'));
+
+router.get('/rooms', async (req, res) => {
+    const rooms = await Room.find();
+    res.render('rooms', { rooms });
 });
+
+router.get('/contact', (req, res) => res.render('contact'));
+
+router.get('/bookings', async (req, res) => {
+    const bookings = await Booking.find().sort({ createdAt: -1 });
+    res.render('bookings', { bookings });
+});
+
+/* ================= AUTH ================= */
+router.get('/login', (req, res) => res.render('login'));
+router.get('/register', (req, res) => res.render('register'));
 
 router.post('/login', async (req, res) => {
-    const { email, password } = req.body;
+    const user = await Register.findOne({ email: req.body.email });
+    if (!user) return res.redirect('/login');
 
-    try {
-        const user = await Register.findOne({ email });
-        if (!user) return res.redirect('/login');
-
-        user.comparePassword(password, (err, match) => {
-            if (!match) return res.redirect('/login');
-
-            req.session.user = {
-                id: user._id,
-                name: user.firstName,
-                email: user.email
-            };
-
-            res.redirect('/dashboard');
-        });
-    } catch (err) {
-        res.redirect('/login');
-    }
+    user.comparePassword(req.body.password, (err, match) => {
+        if (!match) return res.redirect('/login');
+        req.session.user = user;
+        res.redirect('/dashboard');
+    });
 });
 
-/* ================= LOGOUT ================= */
+router.post('/register', async (req, res) => {
+    await Register.create(req.body);
+    res.redirect('/login');
+});
+
 router.get('/logout', (req, res) => {
     req.session.destroy(() => res.redirect('/login'));
 });
 
-/* ================= REGISTER ================= */
-router.get('/register', (req, res) => {
-    res.render('register', { title: 'Register' });
-});
-
-router.post('/register', async (req, res) => {
-    try {
-        const newUser = new Register(req.body);
-        await newUser.save();
-        res.redirect('/login');
-    } catch {
-        res.redirect('/register');
-    }
-});
-
 /* ================= DASHBOARD ================= */
 router.get('/dashboard', isLoggedIn, (req, res) => {
-    res.render('dashboard/index', {
-        title: 'Dashboard',
-        currentPage: 'dashboard',
-        user: req.session.user
+    res.render('dashboard/index', { user: req.session.user });
+});
+
+/* ================= OFFERS ================= */
+router.get('/dashboard/pages/offers', isLoggedIn, async (req, res) => {
+    const offers = await Offer.find().sort({ createdAt: -1 });
+    res.render('dashboard/pages/offers', { offers });
+});
+
+router.post('/dashboard/offers/create', isLoggedIn, upload.single('image'), async (req, res) => {
+    const data = {
+        ...req.body,
+        offerCode: req.body.offerCode.toUpperCase(),
+        status: 'active'
+    };
+    if (req.file) data.image = `/uploads/${req.file.filename}`;
+    await Offer.create(data);
+    res.redirect('/dashboard/pages/offers');
+});
+
+/* ================= BOOK WITH OFFER (🔥 MAIN FIX) ================= */
+router.get('/book-with-offer/:offerCode', async (req, res) => {
+    console.log("🔥 BOOK WITH OFFER HIT:", req.params.offerCode);
+
+    const offer = await Offer.findOne({
+        offerCode: req.params.offerCode,
+        status: 'active'
+    });
+
+    if (!offer) {
+        console.log("❌ OFFER NOT FOUND");
+        return res.redirect('/');
+    }
+
+    const rooms = await Room.find({ status: 'available' });
+
+    res.render('book-with-offer', {
+        title: 'Book With Offer',
+        offer,
+        rooms
     });
 });
 
-/* ================= VIEW REGISTERED USERS ================= */
+router.post('/book-with-offer', async (req, res) => {
+    let price = Number(req.body.pricePerNight);
+
+    if (req.body.offerType === 'percentage') {
+        price -= (price * req.body.discountValue / 100);
+    } else if (req.body.offerType === 'fixed') {
+        price -= req.body.discountValue;
+    }
+
+    if (price < 0) price = 0;
+
+    await Booking.create({
+        roomType: req.body.roomType,
+        price,
+        originalPrice: req.body.pricePerNight,
+        offerCode: req.body.offerCode,
+        checkIn: req.body.checkIn,
+        checkOut: req.body.checkOut,
+        guestName: req.body.guestName
+    });
+
+    await Offer.updateOne(
+        { offerCode: req.body.offerCode },
+        { $inc: { bookingsCount: 1 } }
+    );
+
+    res.redirect('/bookings');
+});
+
+/* ================= TEST ROUTE ================= */
+router.get('/check', (req, res) => {
+    res.send('✅ ROUTER WORKING');
+});
+
+
+//=================Dashboard pages ================= */
+//================= VIEW REGISTRATIONS ================= */
 router.get('/dashboard/pages/viewregistration', isLoggedIn, async (req, res) => {
     try {
         const regdata = await Register.find().sort({ createdAt: -1 });
 
         res.render('dashboard/pages/viewregistration', {
-            title: 'View Registration',
+            title: 'View Registration - Luxury Palace Hotel',
             currentPage: 'viewregistration',
-            regdata      // ✅ THIS IS THE KEY FIX
+            regdata
         });
 
-    } catch {
+    } catch (err) {
+        console.error(err);
         res.render('dashboard/pages/viewregistration', {
+            title: 'View Registration - Luxury Palace Hotel',
+            currentPage: 'viewregistration',
             regdata: []
         });
     }
 });
 
-/* ================= EDIT USER ================= */
-router.get('/edit/:id', isLoggedIn, async (req, res) => {
-    try {
-        const editUser = await Register.findById(req.params.id);
-        res.render('dashboard/pages/edit-register', {
-            title: 'Edit Registration',
-            currentPage: 'viewregistration',
-            editUser
-        });
-    } catch {
-        res.redirect('/dashboard/pages/viewregistration');
-    }
-});
 
-/* ================= UPDATE USER ================= */
-router.post('/update/:id', isLoggedIn, async (req, res) => {
+//=================  OFFERS ================= */
+router.get('/dashboard/pages/offers', isLoggedIn, async (req, res) => {
     try {
-        await Register.findByIdAndUpdate(req.params.id, {
-            firstName: req.body.firstName,
-            lastName: req.body.lastName,
-            phone: req.body.phone,
-            email: req.body.email,
-            address: req.body.address
-        });
-        res.redirect('/dashboard/pages/viewregistration');
-    } catch {
-        res.redirect('/dashboard/pages/viewregistration');
-    }
-});
+        const offers = await Offer.find().sort({ createdAt: -1 });
 
-/* ================= DELETE USER ================= */
-router.get('/delete/:id', isLoggedIn, async (req, res) => {
-    try {
-        await Register.findByIdAndDelete(req.params.id);
-        res.redirect('/dashboard/pages/viewregistration');
-    } catch {
-        res.redirect('/dashboard/pages/viewregistration');
-    }
-});
-
-/* ================= OFFERS (UNCHANGED) ================= */
-router.get('/dashboard/pages/offers', async (req, res) => {
-    try {
-        const offers = await Offer.find({}).sort({ createdAt: -1 });
         res.render('dashboard/pages/offers', {
-            title: 'Offers Management - Luxury Palace Hotel',
+            title: 'Offers Management',
             currentPage: 'offers',
             offers,
-            success: req.query.success,
-            error: req.query.error
+            success: req.query.success || null,
+            error: req.query.error || null
         });
-    } catch {
+
+    } catch (err) {
+        console.error(err);
         res.render('dashboard/pages/offers', {
-            title: 'Offers Management - Luxury Palace Hotel',
+            title: 'Offers Management',
             currentPage: 'offers',
-            offers: []
+            offers: [],
+            success: null,
+            error: 'load_failed'
         });
     }
 });
@@ -269,38 +242,72 @@ router.get('/dashboard/pages/roommanagement', isLoggedIn, async (req, res) => {
         res.render('dashboard/pages/roommanagement', {
             title: 'Room Management',
             currentPage: 'roommanagement',
-            user: req.session.user,
             rooms
         });
-    } catch (error) {
-        console.log(error);
+    } catch (err) {
+        console.error(err);
         res.render('dashboard/pages/roommanagement', {
             rooms: []
         });
     }
 });
 
+// ================= CREATE ROOM =================
+router.post(
+    '/dashboard/rooms/create',
+    isLoggedIn,
+    upload.single('image'),
+    async (req, res) => {
+        try {
+            const {
+                roomNumber,
+                roomType,
+                pricePerNight,
+                capacity,
+                status,
+                description
+            } = req.body;
 
+            // ✅ SAFETY CHECK
+            if (!roomNumber || !roomType || !pricePerNight || !capacity) {
+                console.error('ROOM CREATE ERROR: Missing fields');
+                return res.redirect('/dashboard/pages/roommanagement');
+            }
 
-/* ================= CREATE ROOM ================= */
-router.post('/dashboard/rooms/create', isLoggedIn, async (req, res) => {
-    try {
-        await Room.create({
-            roomNumber: req.body.roomNumber,
-            roomType: req.body.roomType,
-            pricePerNight: req.body.pricePerNight,
-            status: req.body.status,
-            description: req.body.description
-        });
+            const roomData = {
+                roomNumber: roomNumber.trim(),
+                roomType: roomType.trim(),
+                pricePerNight: Number(pricePerNight),
+                capacity: Number(capacity),
+                status: status || 'available',
+                description
+            };
 
-        res.redirect('/dashboard/pages/roommanagement');
-    } catch (err) {
-        console.log(err);
-        res.redirect('/dashboard/pages/roommanagement');
+            // ✅ IMAGE
+            if (req.file) {
+                roomData.image = `/uploads/${req.file.filename}`;
+            }
+
+            // ✅ FINAL CHECK (NO NaN)
+            if (
+                isNaN(roomData.pricePerNight) ||
+                isNaN(roomData.capacity)
+            ) {
+                console.error('ROOM CREATE ERROR: Invalid number values');
+                return res.redirect('/dashboard/pages/roommanagement');
+            }
+
+            await Room.create(roomData);
+
+            console.log('✅ ROOM CREATED SUCCESSFULLY');
+            res.redirect('/dashboard/pages/roommanagement');
+
+        } catch (err) {
+            console.error('ROOM CREATE ERROR:', err);
+            res.redirect('/dashboard/pages/roommanagement');
+        }
     }
-});
-
-
+);
 
 
 module.exports = router;

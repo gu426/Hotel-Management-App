@@ -6,6 +6,11 @@ const bookingSchema = new mongoose.Schema({
     checkIn: Date,
     checkOut: Date,
     guestName: String,
+
+    // 🔥 ADDED (safe)
+    offerCode: String,
+    originalPrice: Number,
+
     createdAt: {
         type: Date,
         default: Date.now

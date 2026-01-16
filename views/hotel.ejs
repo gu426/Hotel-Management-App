@@ -1,373 +1,335 @@
-<%- include('common/header', {title: 'Hotels'}) %>
+<%- include('common/header', {title: 'Our Hotels'}) %>
 
+<style>
+    /* Premium Styling */
+    .hotel-hero-slider .carousel-item {
+        height: 45vh;
+        min-height: 400px;
+    }
+    .hotel-hero-slider img {
+        filter: brightness(0.7);
+        object-fit: cover;
+        height: 100%;
+        width: 100%;
+    }
+    .hotel-card {
+        transition: all 0.3s ease;
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    .hotel-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+    }
+    .filter-sidebar {
+        background: #f8fdf9;
+        border-radius: 15px;
+        position: sticky;
+        top: 20px;
+    }
+    .btn-luxury {
+        background: #235347;
+        color: white;
+        border-radius: 8px;
+    }
+    .btn-luxury:hover {
+        background: #163832;
+        color: white;
+    }
+    .price-tag {
+        background: #DAF1DE;
+        color: #235347;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+</style>
 
-        <div class="row mb-4">
-            <div class="col-12">
-                <h1 class="text-center mb-4">Our Luxury Hotel Collection</h1>
-                <p class="text-center lead text-muted mb-5">Discover our premium hotels worldwide with exceptional amenities and service</p>
+<div id="hotelHero" class="carousel slide carousel-fade mb-5" data-bs-ride="carousel">
+    <div class="carousel-inner hotel-hero-slider">
+        <div class="carousel-item active">
+            <img src="/images/hotel16.jpg" alt="Luxury Interior">
+            <div class="carousel-caption d-none d-md-block">
+                <h1 class="display-4 fw-bold">Explore Our Destinations</h1>
+                <p class="lead">From city towers to mountain retreats.</p>
             </div>
         </div>
-
-        <!-- Hotel Cards Grid -->
-        <div class="row">
-            <!-- Hotel 1 -->
-            <div class="col-lg-6 col-xl-4 mb-4">
-                <div class="card shadow-sm h-100">
-                    <img src="/images/hotel1.jpg" class="card-img-top" style="height: 250px; object-fit: cover;" alt="Grand Plaza Hotel">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <h3 class="card-title h4">Grand Plaza Hotel</h3>
-                            <div>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-half text-warning"></i>
-                            </div>
-                        </div>
-                        <p class="card-text text-muted mb-3">
-                            <i class="bi bi-geo-alt me-1"></i>123 Main Street, New York, NY
-                        </p>
-                        <p class="card-text mb-4">Luxury hotel with premium amenities and excellent service in the heart of the city. Perfect for business and leisure travelers.</p>
-                        
-                        <div class="hotel-info mb-4">
-                            <div class="row text-center">
-                                <div class="col-4">
-                                    <div class="border-end">
-                                        <h5 class="text-primary mb-1">120</h5>
-                                        <small class="text-muted">Rooms</small>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="border-end">
-                                        <h5 class="text-success mb-1">45</h5>
-                                        <small class="text-muted">Available</small>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <h5 class="text-warning mb-1">$199</h5>
-                                    <small class="text-muted">Starting</small>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="contact-info mb-4">
-                            <div class="mb-2">
-                                <i class="bi bi-telephone text-primary me-2"></i>
-                                <small>+1 (234) 567-890</small>
-                            </div>
-                            <div class="mb-2">
-                                <i class="bi bi-envelope text-primary me-2"></i>
-                                <small>info@grandplaza.com</small>
-                            </div>
-                        </div>
-
-                        <div class="d-grid gap-2">
-                            <a href="/hotel/1" class="btn btn-primary">View Details</a>
-                            <a href="/rooms" class="btn btn-outline-primary">Book Now</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Hotel 2 -->
-            <div class="col-lg-6 col-xl-4 mb-4">
-                <div class="card shadow-sm h-100">
-                    <img src="/images/hotel2.jpg" class="card-img-top" style="height: 250px; object-fit: cover;" alt="Ocean View Resort">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <h3 class="card-title h4">Ocean View Resort</h3>
-                            <div>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                            </div>
-                        </div>
-                        <p class="card-text text-muted mb-3">
-                            <i class="bi bi-geo-alt me-1"></i>456 Beach Boulevard, Miami, FL
-                        </p>
-                        <p class="card-text mb-4">Beachfront luxury resort with private beach access, infinity pools, and world-class spa facilities.</p>
-                        
-                        <div class="hotel-info mb-4">
-                            <div class="row text-center">
-                                <div class="col-4">
-                                    <div class="border-end">
-                                        <h5 class="text-primary mb-1">85</h5>
-                                        <small class="text-muted">Rooms</small>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="border-end">
-                                        <h5 class="text-success mb-1">22</h5>
-                                        <small class="text-muted">Available</small>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <h5 class="text-warning mb-1">$299</h5>
-                                    <small class="text-muted">Starting</small>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="contact-info mb-4">
-                            <div class="mb-2">
-                                <i class="bi bi-telephone text-primary me-2"></i>
-                                <small>+1 (987) 654-321</small>
-                            </div>
-                            <div class="mb-2">
-                                <i class="bi bi-envelope text-primary me-2"></i>
-                                <small>reservations@oceanview.com</small>
-                            </div>
-                        </div>
-
-                        <div class="d-grid gap-2">
-                            <a href="/hotel/2" class="btn btn-primary">View Details</a>
-                            <a href="/rooms" class="btn btn-outline-primary">Book Now</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Hotel 3 -->
-            <div class="col-lg-6 col-xl-4 mb-4">
-                <div class="card shadow-sm h-100">
-                    <img src="/images/hotel3.jpg" class="card-img-top" style="height: 250px; object-fit: cover;" alt="Mountain Retreat">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <h3 class="card-title h4">Mountain Retreat</h3>
-                            <div>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                            </div>
-                        </div>
-                        <p class="card-text text-muted mb-3">
-                            <i class="bi bi-geo-alt me-1"></i>789 Alpine Road, Aspen, CO
-                        </p>
-                        <p class="card-text mb-4">Cozy mountain lodge with breathtaking views, fireplace suites, and access to hiking trails and ski slopes.</p>
-                        
-                        <div class="hotel-info mb-4">
-                            <div class="row text-center">
-                                <div class="col-4">
-                                    <div class="border-end">
-                                        <h5 class="text-primary mb-1">60</h5>
-                                        <small class="text-muted">Rooms</small>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="border-end">
-                                        <h5 class="text-success mb-1">18</h5>
-                                        <small class="text-muted">Available</small>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <h5 class="text-warning mb-1">$179</h5>
-                                    <small class="text-muted">Starting</small>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="contact-info mb-4">
-                            <div class="mb-2">
-                                <i class="bi bi-telephone text-primary me-2"></i>
-                                <small>+1 (555) 666-777</small>
-                            </div>
-                            <div class="mb-2">
-                                <i class="bi bi-envelope text-primary me-2"></i>
-                                <small>info@mountainretreat.com</small>
-                            </div>
-                        </div>
-
-                        <div class="d-grid gap-2">
-                            <a href="/hotel/3" class="btn btn-primary">View Details</a>
-                            <a href="/rooms" class="btn btn-outline-primary">Book Now</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Hotel 4 -->
-            <div class="col-lg-6 col-xl-4 mb-4">
-                <div class="card shadow-sm h-100">
-                    <img src="/images/hotel4.jpg" class="card-img-top" style="height: 250px; object-fit: cover;" alt="Business Tower Hotel">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <h3 class="card-title h4">Business Tower Hotel</h3>
-                            <div>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star text-warning"></i>
-                            </div>
-                        </div>
-                        <p class="card-text text-muted mb-3">
-                            <i class="bi bi-geo-alt me-1"></i>321 Corporate Avenue, Chicago, IL
-                        </p>
-                        <p class="card-text mb-4">Modern business hotel with state-of-the-art conference facilities, executive lounges, and city center location.</p>
-                        
-                        <div class="hotel-info mb-4">
-                            <div class="row text-center">
-                                <div class="col-4">
-                                    <div class="border-end">
-                                        <h5 class="text-primary mb-1">200</h5>
-                                        <small class="text-muted">Rooms</small>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="border-end">
-                                        <h5 class="text-success mb-1">75</h5>
-                                        <small class="text-muted">Available</small>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <h5 class="text-warning mb-1">$249</h5>
-                                    <small class="text-muted">Starting</small>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="contact-info mb-4">
-                            <div class="mb-2">
-                                <i class="bi bi-telephone text-primary me-2"></i>
-                                <small>+1 (888) 999-000</small>
-                            </div>
-                            <div class="mb-2">
-                                <i class="bi bi-envelope text-primary me-2"></i>
-                                <small>corporate@businesstower.com</small>
-                            </div>
-                        </div>
-
-                        <div class="d-grid gap-2">
-                            <a href="/hotel/4" class="btn btn-primary">View Details</a>
-                            <a href="/rooms" class="btn btn-outline-primary">Book Now</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Hotel 5 -->
-            <div class="col-lg-6 col-xl-4 mb-4">
-                <div class="card shadow-sm h-100">
-                    <img src="/images/hotel5.jpg" class="card-img-top" style="height: 250px; object-fit: cover;" alt="Garden Palace">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <h3 class="card-title h4">Garden Palace</h3>
-                            <div>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-half text-warning"></i>
-                            </div>
-                        </div>
-                        <p class="card-text text-muted mb-3">
-                            <i class="bi bi-geo-alt me-1"></i>555 Park Avenue, San Francisco, CA
-                        </p>
-                        <p class="card-text mb-4">Boutique hotel with beautiful gardens, art deco design, and personalized service in a historic building.</p>
-                        
-                        <div class="hotel-info mb-4">
-                            <div class="row text-center">
-                                <div class="col-4">
-                                    <div class="border-end">
-                                        <h5 class="text-primary mb-1">75</h5>
-                                        <small class="text-muted">Rooms</small>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="border-end">
-                                        <h5 class="text-success mb-1">25</h5>
-                                        <small class="text-muted">Available</small>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <h5 class="text-warning mb-1">$229</h5>
-                                    <small class="text-muted">Starting</small>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="contact-info mb-4">
-                            <div class="mb-2">
-                                <i class="bi bi-telephone text-primary me-2"></i>
-                                <small>+1 (777) 888-999</small>
-                            </div>
-                            <div class="mb-2">
-                                <i class="bi bi-envelope text-primary me-2"></i>
-                                <small>stay@gardenpalace.com</small>
-                            </div>
-                        </div>
-
-                        <div class="d-grid gap-2">
-                            <a href="/hotel/5" class="btn btn-primary">View Details</a>
-                            <a href="/rooms" class="btn btn-outline-primary">Book Now</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Hotel 6 -->
-            <div class="col-lg-6 col-xl-4 mb-4">
-                <div class="card shadow-sm h-100">
-                    <img src="/images/hotel6.jpg" class="card-img-top" style="height: 250px; object-fit: cover;" alt="Royal Suites">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <h3 class="card-title h4">Royal Suites</h3>
-                            <div>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                                <i class="bi bi-star-fill text-warning"></i>
-                            </div>
-                        </div>
-                        <p class="card-text text-muted mb-3">
-                            <i class="bi bi-geo-alt me-1"></i>888 Luxury Lane, Beverly Hills, CA
-                        </p>
-                        <p class="card-text mb-4">Ultra-luxury suites with private butlers, rooftop pools, and exclusive access to premium amenities and services.</p>
-                        
-                        <div class="hotel-info mb-4">
-                            <div class="row text-center">
-                                <div class="col-4">
-                                    <div class="border-end">
-                                        <h5 class="text-primary mb-1">50</h5>
-                                        <small class="text-muted">Suites</small>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <div class="border-end">
-                                        <h5 class="text-success mb-1">12</h5>
-                                        <small class="text-muted">Available</small>
-                                    </div>
-                                </div>
-                                <div class="col-4">
-                                    <h5 class="text-warning mb-1">$499</h5>
-                                    <small class="text-muted">Starting</small>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="contact-info mb-4">
-                            <div class="mb-2">
-                                <i class="bi bi-telephone text-primary me-2"></i>
-                                <small>+1 (333) 444-555</small>
-                            </div>
-                            <div class="mb-2">
-                                <i class="bi bi-envelope text-primary me-2"></i>
-                                <small>royal@royalsuites.com</small>
-                            </div>
-                        </div>
-
-                        <div class="d-grid gap-2">
-                            <a href="/hotel/6" class="btn btn-primary">View Details</a>
-                            <a href="/rooms" class="btn btn-outline-primary">Book Now</a>
-                        </div>
-                    </div>
-                </div>
+        <div class="carousel-item">
+            <img src="/images/hotel17.jpg" alt="Resort View">
+            <div class="carousel-caption d-none d-md-block">
+                <h1 class="display-4 fw-bold">Unmatched Comfort</h1>
+                <p class="lead">Hand-picked luxury for the discerning traveler.</p>
             </div>
         </div>
+    </div>
+</div>
+
+<div class="container-fluid px-lg-5">
+    <div class="row">
+        
+        <aside class="col-lg-3 mb-4">
+            <div class="filter-sidebar p-4 shadow-sm">
+                <h4 class="fw-bold mb-4" style="color: #163832;">Refine Search</h4>
+                
+                <form>
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted">DESTINATION</label>
+                        <select class="form-select border-0 shadow-sm">
+                            <option>All Locations</option>
+                            <option>New York</option>
+                            <option>Miami</option>
+                            <option>Aspen</option>
+                            <option>Chicago</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted">PRICE RANGE</label>
+                        <input type="range" class="form-range" min="100" max="1000" step="50">
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>$100</span>
+                            <span>$1000+</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted">AMENITIES</label>
+                        <div class="form-check small">
+                            <input class="form-check-input" type="checkbox" id="pool">
+                            <label class="form-check-label" for="pool">Infinity Pool</label>
+                        </div>
+                        <div class="form-check small">
+                            <input class="form-check-input" type="checkbox" id="spa">
+                            <label class="form-check-label" for="spa">World-class Spa</label>
+                        </div>
+                        <div class="form-check small">
+                            <input class="form-check-input" type="checkbox" id="gym">
+                            <label class="form-check-label" for="gym">Fitness Center</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-luxury w-100 py-2 fw-bold">Apply Filters</button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold" style="color: #163832;">6 Hotels Found</h2>
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle btn-sm" data-bs-toggle="dropdown">Sort By</button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Price: Low to High</a></li>
+                        <li><a class="dropdown-item" href="#">Price: High to Low</a></li>
+                        <li><a class="dropdown-item" href="#">Top Rated</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-xl-4 mb-4">
+                    <div class="card hotel-card shadow-sm h-100">
+                        <div class="position-relative">
+                            <img src="/images/hotel1.jpg" class="card-img-top" style="height: 220px; object-fit: cover;" alt="Grand Plaza">
+                            <span class="position-absolute top-0 end-0 m-3 badge bg-white text-dark shadow-sm">
+                                <i class="bi bi-star-fill text-warning"></i> 4.8
+                            </span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">Grand Plaza Hotel</h5>
+                            <p class="text-muted small mb-3"><i class="bi bi-geo-alt-fill text-success"></i> New York, NY</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <span class="price-tag">$199<small class="/night">/night</small></span>
+                                <span class="small text-success fw-bold"><i class="bi bi-check-circle"></i> 45 Available</span>
+                            </div>
+
+                            <div class="row g-2 mb-4 text-center">
+                                <div class="col-4 border-end">
+                                    <i class="bi bi-wifi small"></i><p class="mb-0" style="font-size: 10px;">WIFI</p>
+                                </div>
+                                <div class="col-4 border-end">
+                                    <i class="bi bi-p-circle small"></i><p class="mb-0" style="font-size: 10px;">PARKING</p>
+                                </div>
+                                <div class="col-4">
+                                    <i class="bi bi-cup-hot small"></i><p class="mb-0" style="font-size: 10px;">BREAKFAST</p>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <a href="/hotel/1" class="btn btn-luxury">View Details</a>
+                                <a href="/rooms" class="btn btn-outline-success border-2 fw-bold">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-xl-4 mb-4">
+                    <div class="card hotel-card shadow-sm h-100">
+                        <div class="position-relative">
+                            <img src="/images/hotel2.jpg" class="card-img-top" style="height: 220px; object-fit: cover;" alt="Ocean View">
+                            <span class="position-absolute top-0 end-0 m-3 badge bg-white text-dark shadow-sm">
+                                <i class="bi bi-star-fill text-warning"></i> 5.0
+                            </span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">Ocean View Resort</h5>
+                            <p class="text-muted small mb-3"><i class="bi bi-geo-alt-fill text-success"></i> Miami, FL</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <span class="price-tag">$299<small>/night</small></span>
+                                <span class="small text-success fw-bold"><i class="bi bi-check-circle"></i> 22 Available</span>
+                            </div>
+
+                            <div class="row g-2 mb-4 text-center">
+                                <div class="col-4 border-end"><i class="bi bi-tsunami small"></i><p class="mb-0" style="font-size: 10px;">BEACH</p></div>
+                                <div class="col-4 border-end"><i class="bi bi-brightness-high small"></i><p class="mb-0" style="font-size: 10px;">SPA</p></div>
+                                <div class="col-4"><i class="bi bi-water small"></i><p class="mb-0" style="font-size: 10px;">POOL</p></div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <a href="/hotel/2" class="btn btn-luxury">View Details</a>
+                                <a href="/rooms" class="btn btn-outline-success border-2 fw-bold">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                 <div class="col-md-6 col-xl-4 mb-4">
+                    <div class="card hotel-card shadow-sm h-100">
+                        <div class="position-relative">
+                            <img src="/images/hotel3.jpg" class="card-img-top" style="height: 220px; object-fit: cover;" alt="Ocean View">
+                            <span class="position-absolute top-0 end-0 m-3 badge bg-white text-dark shadow-sm">
+                                <i class="bi bi-star-fill text-warning"></i> 5.0
+                            </span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">Ocean View Resort</h5>
+                            <p class="text-muted small mb-3"><i class="bi bi-geo-alt-fill text-success"></i> Miami, FL</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <span class="price-tag">$299<small>/night</small></span>
+                                <span class="small text-success fw-bold"><i class="bi bi-check-circle"></i> 22 Available</span>
+                            </div>
+
+                            <div class="row g-2 mb-4 text-center">
+                                <div class="col-4 border-end"><i class="bi bi-tsunami small"></i><p class="mb-0" style="font-size: 10px;">BEACH</p></div>
+                                <div class="col-4 border-end"><i class="bi bi-brightness-high small"></i><p class="mb-0" style="font-size: 10px;">SPA</p></div>
+                                <div class="col-4"><i class="bi bi-water small"></i><p class="mb-0" style="font-size: 10px;">POOL</p></div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <a href="/hotel/3" class="btn btn-luxury">View Details</a>
+                                <a href="/rooms" class="btn btn-outline-success border-2 fw-bold">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                 <div class="col-md-6 col-xl-4 mb-4">
+                    <div class="card hotel-card shadow-sm h-100">
+                        <div class="position-relative">
+                            <img src="/images/hotel4.jpg" class="card-img-top" style="height: 220px; object-fit: cover;" alt="Ocean View">
+                            <span class="position-absolute top-0 end-0 m-3 badge bg-white text-dark shadow-sm">
+                                <i class="bi bi-star-fill text-warning"></i> 5.0
+                            </span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">Ocean View Resort</h5>
+                            <p class="text-muted small mb-3"><i class="bi bi-geo-alt-fill text-success"></i> Miami, FL</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <span class="price-tag">$299<small>/night</small></span>
+                                <span class="small text-success fw-bold"><i class="bi bi-check-circle"></i> 22 Available</span>
+                            </div>
+
+                            <div class="row g-2 mb-4 text-center">
+                                <div class="col-4 border-end"><i class="bi bi-tsunami small"></i><p class="mb-0" style="font-size: 10px;">BEACH</p></div>
+                                <div class="col-4 border-end"><i class="bi bi-brightness-high small"></i><p class="mb-0" style="font-size: 10px;">SPA</p></div>
+                                <div class="col-4"><i class="bi bi-water small"></i><p class="mb-0" style="font-size: 10px;">POOL</p></div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <a href="/hotel/4" class="btn btn-luxury">View Details</a>
+                                <a href="/rooms" class="btn btn-outline-success border-2 fw-bold">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+
+                 <div class="col-md-6 col-xl-4 mb-4">
+                    <div class="card hotel-card shadow-sm h-100">
+                        <div class="position-relative">
+                            <img src="/images/hotel5.jpg" class="card-img-top" style="height: 220px; object-fit: cover;" alt="Ocean View">
+                            <span class="position-absolute top-0 end-0 m-3 badge bg-white text-dark shadow-sm">
+                                <i class="bi bi-star-fill text-warning"></i> 5.0
+                            </span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">Ocean View Resort</h5>
+                            <p class="text-muted small mb-3"><i class="bi bi-geo-alt-fill text-success"></i> Miami, FL</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <span class="price-tag">$299<small>/night</small></span>
+                                <span class="small text-success fw-bold"><i class="bi bi-check-circle"></i> 22 Available</span>
+                            </div>
+
+                            <div class="row g-2 mb-4 text-center">
+                                <div class="col-4 border-end"><i class="bi bi-tsunami small"></i><p class="mb-0" style="font-size: 10px;">BEACH</p></div>
+                                <div class="col-4 border-end"><i class="bi bi-brightness-high small"></i><p class="mb-0" style="font-size: 10px;">SPA</p></div>
+                                <div class="col-4"><i class="bi bi-water small"></i><p class="mb-0" style="font-size: 10px;">POOL</p></div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <a href="/hotel/5" class="btn btn-luxury">View Details</a>
+                                <a href="/rooms" class="btn btn-outline-success border-2 fw-bold">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                 <div class="col-md-6 col-xl-4 mb-4">
+                    <div class="card hotel-card shadow-sm h-100">
+                        <div class="position-relative">
+                            <img src="/images/hotel6.jpg" class="card-img-top" style="height: 220px; object-fit: cover;" alt="Ocean View">
+                            <span class="position-absolute top-0 end-0 m-3 badge bg-white text-dark shadow-sm">
+                                <i class="bi bi-star-fill text-warning"></i> 5.0
+                            </span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-1">Ocean View Resort</h5>
+                            <p class="text-muted small mb-3"><i class="bi bi-geo-alt-fill text-success"></i> Miami, FL</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <span class="price-tag">$299<small>/night</small></span>
+                                <span class="small text-success fw-bold"><i class="bi bi-check-circle"></i> 22 Available</span>
+                            </div>
+
+                            <div class="row g-2 mb-4 text-center">
+                                <div class="col-4 border-end"><i class="bi bi-tsunami small"></i><p class="mb-0" style="font-size: 10px;">BEACH</p></div>
+                                <div class="col-4 border-end"><i class="bi bi-brightness-high small"></i><p class="mb-0" style="font-size: 10px;">SPA</p></div>
+                                <div class="col-4"><i class="bi bi-water small"></i><p class="mb-0" style="font-size: 10px;">POOL</p></div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <a href="/hotel/6" class="btn btn-luxury">View Details</a>
+                                <a href="/rooms" class="btn btn-outline-success border-2 fw-bold">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                </div>
+        </main>
+    </div>
+</div>
 
 <%- include('common/footer') %>
